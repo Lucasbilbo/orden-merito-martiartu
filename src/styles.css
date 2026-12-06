@@ -364,3 +364,12 @@ details.card[open] summary { margin-bottom: 12px; }
   .signups-table tr.group-row { display: block; }
   .signups-table tr.group-row td { display: block; }
 }
+
+/* Patrocinador */
+.sponsor { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.sponsor a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
+.sponsor-logo { display: block; max-height: 40px; max-width: 180px; width: auto; height: auto; }
+.sponsor-name { font-family: var(--serif); font-size: 18px; text-transform: none; letter-spacing: 0.01em; color: var(--ink); }
+.sponsor-top { padding: 6px 16px; background: var(--wash); border-bottom: 1px solid var(--line); }
+.sponsor-foot { padding: 24px 16px 0; border-top: 1px solid var(--line); max-width: 720px; margin: 40px auto 0; }
+.sponsor-foot + .foot { padding-top: 24px; }

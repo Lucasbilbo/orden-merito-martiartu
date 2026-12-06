@@ -1,5 +1,6 @@
 import { DEMO, resetDemo } from '../data/api.js'
 import { Link } from '../router.jsx'
+import { SPONSOR, SPONSOR_DEMO } from '../sponsor.js'
 
 export function Flag() {
   return (
@@ -84,5 +85,28 @@ export function Header({ admin }) {
         {admin && <span className="top-tag">Administración</span>}
       </div>
     </header>
+  )
+}
+
+// Hueco del patrocinador (se configura en src/sponsor.js). Si no hay patrocinador activo, no pinta nada.
+export function Sponsor({ variant = 'foot' }) {
+  const s = DEMO ? SPONSOR_DEMO : SPONSOR
+  if (!s?.activo || !(s.nombre || s.logo)) return null
+  const body = s.logo ? (
+    <img className="sponsor-logo" src={s.logo} alt={s.nombre || 'Patrocinador'} loading="lazy" />
+  ) : (
+    <span className="sponsor-name">{s.nombre}</span>
+  )
+  return (
+    <aside className={`sponsor sponsor-${variant}`} aria-label="Patrocinador">
+      <span className="sponsor-k">{s.mensaje || 'Patrocinador'}</span>
+      {s.url ? (
+        <a href={s.url} target="_blank" rel="sponsored noopener noreferrer">
+          {body}
+        </a>
+      ) : (
+        body
+      )}
+    </aside>
   )
 }

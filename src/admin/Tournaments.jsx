@@ -145,7 +145,9 @@ export default function Tournaments() {
     const y = Number(newYear)
     if (!y || y < 2000 || y > 2100) return setMsg('Año no válido.')
     try {
-      await api.upsertSeason({ year: y })
+      // La temporada nueva hereda las reglas de la última (resultados que cuentan, multiplicador de la final).
+      const prev = [...data.seasonRows].filter((r) => r.year < y).sort((a, b) => b.year - a.year)[0]
+      await api.upsertSeason({ year: y, ...(prev ? { best_n: prev.best_n, final_multiplier: prev.final_multiplier } : {}) })
       setNewYear('')
       setYear(y)
       setMsg(`Temporada ${y} creada. Ahora añade sus torneos.`)

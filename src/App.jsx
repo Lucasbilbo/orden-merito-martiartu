@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { match, usePath, Link } from './router.jsx'
-import { DemoBanner, Header } from './components/ui.jsx'
+import { DemoBanner, Header, Sponsor } from './components/ui.jsx'
 import Home from './pages/Home.jsx'
 import Tournament from './pages/Tournament.jsx'
 import MySignup from './pages/MySignup.jsx'
@@ -41,7 +41,9 @@ export default function App() {
     <>
       <DemoBanner />
       <Header admin={admin} />
+      {!admin && <Sponsor variant="top" />}
       <Page path={path} />
+      {!admin && <Sponsor variant="foot" />}
       <footer className="wrap foot">
         <p>
           Orden de Mérito del{' '}

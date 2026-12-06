@@ -38,6 +38,10 @@ Guardar de nuevo un torneo sustituye sus resultados; no duplica.
 
 En público solo se ven los nombres; correo, teléfono, hándicap y comentarios solo los ve el admin.
 
+## Patrocinador
+
+Se configura en `src/sponsor.js`: nombre, logo (sube el archivo a `public/patrocinador/`), enlace y mensaje. Con `activo: false` no se ve nada. Sale en una franja bajo la cabecera y en el pie de la web pública (no en el admin). En `?demo=1` se enseña un ejemplo.
+
 ## Reglas
 
 - **Clasificación de la temporada:** mejores N resultados (4 por defecto) + final × 2. Se cambia por temporada en `/admin` > *Reglas de AAAA*.
